@@ -35,4 +35,4 @@ order: 2
 | Domain | efficacy.dev |
 | Chain files | `.efficacy/*.jsonl` |
 
-The spec is CC0. The reference code is Apache-2.0. Maintained by [Catalyst Forge](https://github.com/Catalyst-Forge-LLC).
+The spec is CC0. The reference code is Apache-2.0. Maintained by [Catalyst Forge](https://catalystforge.com/tools/).

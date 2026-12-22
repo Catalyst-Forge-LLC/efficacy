@@ -10,8 +10,8 @@ order: 0
 <p class="lede">Record which tool version was used, what was observed, and the evidence behind the claim. Efficacy binds it all to signed, hashed files, so a later reader can catch a mismatch before relying on it.</p>
 <a class="cta" href="https://github.com/Catalyst-Forge-LLC/efficacy#quickstart">Follow the quickstart</a>
 <div class="check">
-<button type="button" data-set="wrong" data-when="right">Swap in evidence for version 1.2.30</button>
-<button type="button" data-set="right" data-when="wrong" hidden>Put the right evidence back</button>
+<h2>The tool is version 1.2.3. Attach evidence for:</h2>
+<div class="switch" role="group" aria-label="Evidence version"><button type="button" data-set="right" aria-pressed="true">Version 1.2.3</button><button type="button" data-set="wrong" aria-pressed="false">Version 1.2.30</button></div>
 <div aria-live="polite">
 <div data-when="right"><strong>Everything lines up</strong><p>The record is bound to this tool and this file. Whether the claim is true still depends on the evidence and the signer.</p></div>
 <div class="off" data-when="wrong" hidden><strong>check binding</strong><p>This evidence is for a different version, so it can’t support the claim.</p></div>
