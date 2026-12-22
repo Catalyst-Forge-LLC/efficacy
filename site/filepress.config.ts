@@ -10,10 +10,9 @@ export default defineFilepressConfig({
   tagline: "Tool-use records another agent can check",
   lede: "Signed tool-use records and verification CLI",
   homePage: "home",
-  logo: "/logo.png",
-  ogImage: "/logo.png",
+  logo: null,
+  ogImage: "/og.png",
   nav: [
-    { label: "Home", href: "/" },
     { label: "Docs", href: "/docs" },
     { label: "Spec", href: "/spec" },
     { label: "Writing", href: "/writing" },

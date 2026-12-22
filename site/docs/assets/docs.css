@@ -1,38 +1,28 @@
 /* FilePress docs — same shell as ollanet / smellcheck (sidebar + TOC + prev/next) */
 
+@font-face { font-family: 'Overpass'; src: url('/fonts/overpass.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Overpass'; src: url('/fonts/overpass-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+
 :root {
-	--docs-bg: #f6f4ef;
-	--docs-surface: #fffcf7;
-	--docs-ink: #1a1f1c;
-	--docs-ink-soft: #3d4640;
-	--docs-ink-faint: #6b746e;
-	--docs-rule: #d8d2c6;
-	--docs-accent: #0f5c4c;
-	--docs-accent-strong: #0a4036;
+	--docs-stage: #1746ad;
+	--docs-stage-ink: #ffffff;
+	--docs-code: #0e2a6b;
+	--docs-code-ink: #e8f0ff;
+	--docs-bg: #fbfcff;
+	--docs-surface: #ffffff;
+	--docs-ink: #0e1d42;
+	--docs-ink-soft: #2c3d69;
+	--docs-ink-faint: #4a5a80;
+	--docs-rule: #d3dcf0;
+	--docs-accent: #1746ad;
+	--docs-accent-strong: #0e1d42;
 	--docs-sidebar-w: 15.5rem;
 	--docs-toc-w: 12rem;
-	--docs-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-	--docs-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+	--docs-font: Overpass, 'Highway Gothic', 'Helvetica Neue', Arial, sans-serif;
+	--docs-display: Overpass, 'Highway Gothic', 'Helvetica Neue', Arial, sans-serif;
 	--docs-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 	--docs-radius: 10px;
-}
-
-@font-face {
-	font-family: 'Inter';
-	font-style: normal;
-	font-weight: 400 700;
-	font-display: swap;
-	src: url('https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2')
-		format('woff2-variations');
-}
-
-@font-face {
-	font-family: 'Newsreader';
-	font-style: normal;
-	font-weight: 400 700;
-	font-display: swap;
-	src: url('https://cdn.jsdelivr.net/fontsource/fonts/newsreader:vf@latest/latin-wght-normal.woff2')
-		format('woff2-variations');
 }
 
 *,
@@ -388,3 +378,32 @@ a:hover {
 		padding: 1.25rem 1rem 2.5rem;
 	}
 }
+
+/* Stage skin: the header carries the site's material. The reading page stays quiet. */
+.docs-top { background: var(--docs-stage); color: var(--docs-stage-ink); border: 0; backdrop-filter: none; min-height: 3.25rem; }
+.docs-brand, .docs-brand span, .docs-top-links a, .docs-top-links a:hover { color: inherit; }
+.docs-brand { font-family: var(--docs-display); font-size: 1.35rem; }
+.docs-brand span { font-weight: 400; }
+.docs-top-links { font-size: 1rem; }
+.docs-top-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.docs-nav-section h2, .docs-toc h2 { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
+.docs-nav-section a { font-size: 1rem; }
+.docs-toc, .docs-toc .toc-h3 { font-size: 0.92rem; }
+.docs-article > h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+.docs-article h2 { font-family: var(--docs-display); font-size: 1.75rem; line-height: 1.15; }
+.docs-article h3 { font-family: var(--docs-font); font-size: 1.15rem; }
+.docs-article pre { background: var(--docs-code); color: var(--docs-code-ink); font-size: 0.95rem; }
+.docs-pager .label { font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+:is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.docs-article { overflow-wrap: anywhere; }
+.docs-article table { display: block; overflow-x: auto; overflow-wrap: normal; }
+@media (max-width: 760px) {
+	.docs-top { flex-wrap: wrap; gap: 0.25rem 0.9rem; }
+	.docs-top-links { margin-left: 0; gap: 0.9rem; }
+	.docs-top-links a[href='/docs/install'] { display: none; }
+	.docs-article :not(pre) > code { overflow-wrap: anywhere; }
+	.docs-pager { flex-wrap: wrap; }
+	.docs-article td > code { overflow-wrap: normal; }
+}
+.docs-top { background: linear-gradient(rgba(190, 215, 255, 0.16) 2px, transparent 2px) 0 0 / 120px 120px, linear-gradient(90deg, rgba(190, 215, 255, 0.16) 2px, transparent 2px) 0 0 / 120px 120px, linear-gradient(rgba(190, 215, 255, 0.08) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(190, 215, 255, 0.08) 1px, transparent 1px) 0 0 / 24px 24px, #1746ad; }
+.docs-brand img { display: none; }

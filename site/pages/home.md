@@ -4,8 +4,33 @@ description: "Record which tool version was used, what was observed, and the evi
 order: 0
 ---
 
-<section class="value-hero" aria-label="Efficacy overview"><div class="value-intro"><div class="value-headline"><p class="value-kind">Signed tool-use records and verification CLI</p><h1 class="hero-phrased"><span class="hero-phrase">Make a tool-use claim</span> <span class="hero-phrase">traceable to its evidence.</span></h1></div><div class="value-pitch"><p class="value-lede">Record which tool version was used, what was observed, and the evidence behind the claim. Efficacy binds the record to signed, hashed artifacts so a later reader can catch changed files or evidence for the wrong version before relying on it.</p><div class="cta-row"><a class="cta cta-primary" href="https://github.com/Catalyst-Forge-LLC/efficacy#quickstart">Follow the quickstart</a><a class="cta cta-secondary" href="#record-example">See what a record lets you check</a></div><p class="value-limit">Verification checks integrity and artifact binding. Whether a claim is true still depends on the evidence and signer.</p></div></div>
-<figure class="value-proof worked-example" id="record-example" tabindex="-1">
+<section class="stage" data-scene="right" aria-label="Efficacy overview">
+<div class="copy">
+<h1>Make a tool-use claim traceable to its evidence.</h1>
+<p class="lede">Record which tool version was used, what was observed, and the evidence behind the claim. Efficacy binds it all to signed, hashed files, so a later reader can catch a mismatch before relying on it.</p>
+<a class="cta" href="https://github.com/Catalyst-Forge-LLC/efficacy#quickstart">Follow the quickstart</a>
+<div class="check">
+<button type="button" data-set="wrong" data-when="right">Swap in evidence for version 1.2.30</button>
+<button type="button" data-set="right" data-when="wrong" hidden>Put the right evidence back</button>
+<div aria-live="polite">
+<div data-when="right"><strong>Everything lines up</strong><p>The record is bound to this tool and this file. Whether the claim is true still depends on the evidence and the signer.</p></div>
+<div class="off" data-when="wrong" hidden><strong>check binding</strong><p>This evidence is for a different version, so it can’t support the claim.</p></div>
+</div>
+</div>
+</div>
+<div class="line">
+<div class="swing">
+<span class="cord"></span>
+<img src="/art/plumb-bob.webp" alt="" width="468" height="1121">
+<div class="tag" style="top: 15%"><p>The claim <b>1,200 tokens saved</b></p></div>
+<div class="tag" style="top: 29%"><p>The tool <b>demo-tool 1.2.3</b></p></div>
+<div class="tag" style="top: 43%"><p>The evidence names <b data-when="right">demo-tool 1.2.3</b><b class="off" data-when="wrong" hidden>demo-tool 1.2.30</b></p></div>
+</div>
+<span class="pin"></span>
+</div>
+</section>
+
+<figure class="worked-example" id="record-example" tabindex="-1">
 <figcaption>Check which tool a “pass” actually refers to</figcaption>
 <p class="example-context">Illustrative excerpt from the documented demo-tool workflow. Fields and hashes are shortened here; this is not a complete, verifiable record or a measured performance claim.</p>
 <section class="example-step" aria-labelledby="example-step-1">
@@ -33,7 +58,7 @@ order: 0
 </section>
 <p class="value-note">Passing verification establishes integrity and binding, not that the measurement is correct or that the signer is trustworthy. The full workflow also shows how to retract a bad baseline.</p>
 <p class="example-links"><a href="/docs/verify">Run the complete verification example</a></p>
-</figure></section>
+</figure>
 
 ## Install
 
@@ -60,3 +85,5 @@ Or run it once with `npx efficacy`. Node.js 22+. The package is [efficacy on npm
 A genesis line opens the chain. It is not a win. Unsigned notes are hints. The [README quickstart](https://github.com/Catalyst-Forge-LLC/efficacy#quickstart) runs the whole loop, including a retraction.
 
 The reference implementation lives in [Catalyst-Forge-LLC/efficacy](https://github.com/Catalyst-Forge-LLC/efficacy). The spec is CC0. The code is Apache-2.0.
+
+<script src="/scene.js" defer></script>
